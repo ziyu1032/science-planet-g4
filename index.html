@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>科学星球大冒险 · 四年级上册</title>
 <style>
 :root{
@@ -129,6 +129,54 @@ h1.title{text-align:center;font-size:34px;line-height:1.2;margin:6px 0 6px;lette
 .gnav button:disabled{opacity:.45;cursor:default}
 @media(max-width:520px){.gnav button{font-size:12px;padding:9px 2px}}
 @media(max-width:520px){h1.title{font-size:27px}.hero{font-size:52px}.qtext{font-size:17px}.opt{font-size:14px;padding:10px}.unit-btn .ico{font-size:34px}.flight-head .ftitle{font-size:21px}.flight-head .fsub{font-size:14px}.stop{width:47%;padding:9px 6px}.stop .num{font-size:28px}.stop .ico{font-size:23px}.stop .nm{font-size:14px}.stop .star{font-size:17px}}
+
+/* ===== 设备适配：Pad 竖/横屏 ===== */
+@media(min-width:521px) and (max-width:1024px){
+  #app{padding:18px;max-width:900px}
+  h1.title{font-size:38px}
+  .qtext{font-size:22px;line-height:1.62}
+  .opt{font-size:18px;padding:14px 16px;line-height:1.5}
+  .opt .k{width:32px;height:32px;font-size:15px}
+  .principle{font-size:18px;line-height:1.85}
+  .fb{font-size:16px}.fb b{font-size:18px}
+  .hint{font-size:15px}
+  .keypoints{font-size:15px}.keypoints h4{font-size:17px}
+  .gnav button{font-size:15px;padding:12px 6px}
+  .gnav .gnav-tool{font-size:13px;min-width:80px}
+  .stop .nm{font-size:17px}.stop .num{font-size:34px}.stop .star{font-size:20px}
+  .qimg{max-height:38vh}
+}
+/* ===== 手机：适度放大 + 工具栏只留图标 ===== */
+@media(max-width:520px){
+  .qtext{font-size:18px;line-height:1.6}
+  .opt{font-size:15px;padding:11px 13px}
+  .principle{font-size:17px;line-height:1.8}
+  .fb{font-size:15px}
+  .hint{font-size:14px}.keypoints{font-size:14px}
+  .gnav{gap:5px;padding:6px}
+  .gnav button{font-size:11px;padding:9px 2px}
+  .gnav .gnav-tool{font-size:12px;min-width:42px;padding:9px 2px}
+  .gnav .tl{display:none}
+  .qimg{max-height:32vh}
+}
+/* ===== 护眼模式：暖色低蓝光 + 减闪烁 ===== */
+.gnav .gnav-tool{flex:none;min-width:72px;background:linear-gradient(135deg,#fff6cf,#ffe4a1);color:#7a4b00}
+.gnav .gnav-tool .ti{font-size:15px}
+.gnav .gnav-tool .tl{font-size:11px;margin-left:2px}
+body.eye{background:linear-gradient(165deg,#d9e3d3 0%,#d2ddcb 45%,#c9d5c2 100%)}
+body.eye .rainbow{opacity:.13}
+body.eye .card,body.eye .qcard{background:#f7f2e2;border-color:#fdf9ed;box-shadow:0 8px 0 rgba(80,75,55,.28),0 16px 34px rgba(50,45,30,.20)}
+body.eye .qtext,body.eye .opt,body.eye .principle{color:#2e3327}
+body.eye .opt{background:#fdf9ea;border-color:#ded8bd}
+body.eye .principle{background:#fdf9ea;border-color:#c9c4a2}
+body.eye .hint,body.eye .keypoints{background:#f2ecd7;border-color:#d8cfa8;color:#5d5636}
+body.eye .fb{color:#4a4530}
+body.eye .answerbox{background:linear-gradient(135deg,#f5e9c4,#efe0ae);color:#6b5a20}
+body.eye .twink{animation:none;opacity:.3}
+body.eye .cloud{opacity:.45}
+body.eye .gnav button{background:rgba(247,242,226,.95);color:#5a4a22}
+body.eye .gnav .gnav-tool{background:linear-gradient(135deg,#f0e6c2,#e6daa8);color:#5a4a22}
+body.eye .qimg{background:#f7f2e2;border-color:#ded8bd}
 </style>
 </head>
 <body>
@@ -136,7 +184,7 @@ h1.title{text-align:center;font-size:34px;line-height:1.2;margin:6px 0 6px;lette
 <div id="app">
 
 <section class="screen on" id="s-home">
-  <div class="gnav"><button onclick="goHome()" disabled>🏠 首页</button><button onclick="goHome()" disabled>↩️ 上一级</button><button onclick="resetGame()">🔄 重置题目</button></div>
+  <div class="gnav"><button onclick="goHome()" disabled>🏠 首页</button><button onclick="goHome()" disabled>↩️ 上一级</button><button onclick="resetGame()">🔄 重置题目</button><button class="gnav-tool" data-tool="font" onclick="cycleFont()" title="调整字号"><span class="ti">A⁺</span><span class="tl">字号</span></button><button class="gnav-tool" data-tool="eye" onclick="toggleEye()" title="护眼模式"><span class="ti">🌙</span><span class="tl">护眼</span></button></div>
   <div class="hero">🚀</div>
   <h1 class="title">科学星球大冒险</h1>
   <p class="sub">四年级上册 · 教科版科学 · 3 大星球 24 关</p>
@@ -146,13 +194,13 @@ h1.title{text-align:center;font-size:34px;line-height:1.2;margin:6px 0 6px;lette
     <button class="unit-btn u1" onclick="openUnit(0)"><span class="ico">🌬️</span><span class="txt"><b>空气星球</b><small>感受空气 · 占据空间 · 风的成因</small></span><span class="st" id="st0">0★</span></button>
     <button class="unit-btn u2" onclick="openUnit(1)"><span class="ico">🫁</span><span class="txt"><b>生命星球</b><small>呼吸器官 · 消化之旅 · 健康防护</small></span><span class="st" id="st1">0★</span></button>
     <button class="unit-btn u3" onclick="openUnit(2)"><span class="ico">🎵</span><span class="txt"><b>声音星球</b><small>振动发声 · 音调强弱 · 声音传播</small></span><span class="st" id="st2">0★</span></button>
-    <div class="hint">💡 每关 5 题，答错可以再试，答对才显示原理！全对拿 3 星，集齐 72 颗星就是科学小达人！</div>
+    <div class="hint">💡 每关 5 题，答错可以再试，答对才显示原理！全对拿 3 星，集齐 72 颗星就是科学小达人！上方 A⁺ 可调字号，🌙 可切换护眼模式。</div>
     <div style="text-align:center"><button class="btn g" onclick="openWrong()">📕 我的错题本</button><button class="btn p" onclick="restartGame()">🆕 重新开始游戏</button></div>
   </div>
 </section>
 
 <section class="screen" id="s-levels">
-  <div class="gnav"><button onclick="goHome()">🏠 首页</button><button onclick="goHome()">↩️ 上一级</button><button onclick="resetQuiz()">🔄 重置题目</button></div>
+  <div class="gnav"><button onclick="goHome()">🏠 首页</button><button onclick="goHome()">↩️ 上一级</button><button onclick="resetQuiz()">🔄 重置题目</button><button class="gnav-tool" data-tool="font" onclick="cycleFont()" title="调整字号"><span class="ti">A⁺</span><span class="tl">字号</span></button><button class="gnav-tool" data-tool="eye" onclick="toggleEye()" title="护眼模式"><span class="ti">🌙</span><span class="tl">护眼</span></button></div>
   <div class="topbar"><button onclick="goHome()">← 返回</button><b id="unitName">空气星球</b><span class="score" id="unitStars">0 ★</span></div>
   <div class="flight-head"><div class="plane">✈️</div><div class="ftitle">飞行航线 · <span id="unitName2">空气星球</span></div><div class="fsub">选一个站点起飞吧！</div></div>
   <div class="hint">🎈 所有站点都可以直接降落闯关，想从哪一关开始都可以！</div>
@@ -160,7 +208,7 @@ h1.title{text-align:center;font-size:34px;line-height:1.2;margin:6px 0 6px;lette
 </section>
 
 <section class="screen" id="s-quiz">
-  <div class="gnav"><button onclick="goHome()">🏠 首页</button><button onclick="quitQuiz()">↩️ 上一级</button><button onclick="resetQuiz()">🔄 重置题目</button></div>
+  <div class="gnav"><button onclick="goHome()">🏠 首页</button><button onclick="quitQuiz()">↩️ 上一级</button><button onclick="resetQuiz()">🔄 重置题目</button><button class="gnav-tool" data-tool="font" onclick="cycleFont()" title="调整字号"><span class="ti">A⁺</span><span class="tl">字号</span></button><button class="gnav-tool" data-tool="eye" onclick="toggleEye()" title="护眼模式"><span class="ti">🌙</span><span class="tl">护眼</span></button></div>
   <div class="qhead"><button class="mini" onclick="quitQuiz()">退出</button><button class="mini" id="prevBtn" onclick="prevQ()">← 上一题</button><span id="qLevel">第1关</span><div class="qbar"><i id="qProgress"></i></div><span id="qCount">1/5</span></div>
   <div class="qcard">
     <span class="qtag" id="qType">单选题</span>
@@ -174,7 +222,7 @@ h1.title{text-align:center;font-size:34px;line-height:1.2;margin:6px 0 6px;lette
 </section>
 
 <section class="screen" id="s-result">
-  <div class="gnav"><button onclick="goHome()">🏠 首页</button><button onclick="go('s-levels')">↩️ 上一级</button><button onclick="resetQuiz()">🔄 重置题目</button></div>
+  <div class="gnav"><button onclick="goHome()">🏠 首页</button><button onclick="go('s-levels')">↩️ 上一级</button><button onclick="resetQuiz()">🔄 重置题目</button><button class="gnav-tool" data-tool="font" onclick="cycleFont()" title="调整字号"><span class="ti">A⁺</span><span class="tl">字号</span></button><button class="gnav-tool" data-tool="eye" onclick="toggleEye()" title="护眼模式"><span class="ti">🌙</span><span class="tl">护眼</span></button></div>
   <div class="card result">
     <div class="medal" id="rMedal">🏅</div>
     <h2 id="rTitle">闯关成功！</h2>
@@ -188,7 +236,7 @@ h1.title{text-align:center;font-size:34px;line-height:1.2;margin:6px 0 6px;lette
 </section>
 
 <section class="screen" id="s-wrong">
-  <div class="gnav"><button onclick="goHome()">🏠 首页</button><button onclick="goHome()">↩️ 上一级</button><button onclick="resetQuiz()">🔄 重置题目</button></div>
+  <div class="gnav"><button onclick="goHome()">🏠 首页</button><button onclick="goHome()">↩️ 上一级</button><button onclick="resetQuiz()">🔄 重置题目</button><button class="gnav-tool" data-tool="font" onclick="cycleFont()" title="调整字号"><span class="ti">A⁺</span><span class="tl">字号</span></button><button class="gnav-tool" data-tool="eye" onclick="toggleEye()" title="护眼模式"><span class="ti">🌙</span><span class="tl">护眼</span></button></div>
   <div class="topbar"><button onclick="goHome()">← 返回</button><b>📕 我的错题本</b><span class="score" id="wrongNum">0 题</span></div>
   <div class="card" id="wrongBox"></div>
 </section>
@@ -613,6 +661,28 @@ function confetti(){const cs=['#ffd452','#ff6b9d','#46c6ff','#3ddc97','#a86bff']
 const sky=document.getElementById('sky');
 for(let i=0;i<7;i++){const c=document.createElement('div');c.className='cloud';c.style.cssText='width:'+(90+Math.random()*120)+'px;height:'+(26+Math.random()*18)+'px;left:'+Math.random()*100+'vw;top:'+(5+Math.random()*75)+'vh;animation:float '+(4+Math.random()*3)+'s ease-in-out infinite';sky.appendChild(c)}
 for(let i=0;i<40;i++){const s=document.createElement('div');s.className='twink';s.textContent=['✦','⭐','✨','💫'][i%4];s.style.cssText='left:'+Math.random()*100+'vw;top:'+Math.random()*100+'vh;font-size:'+(9+Math.random()*10)+'px;animation-delay:'+(Math.random()*3)+'s';sky.appendChild(s)}
+
+/* ===== 显示设置：字号三档 + 护眼模式（记忆到本机） ===== */
+function applyDisplay(){
+  const z=+(localStorage.getItem('science_zoom')||100);
+  document.getElementById('app').style.zoom=z/100;
+  document.querySelectorAll('[data-tool=font] .tl').forEach(e=>e.textContent='字号 '+z+'%');
+  const eye=localStorage.getItem('science_eye')==='1';
+  document.body.classList.toggle('eye',eye);
+  document.querySelectorAll('[data-tool=eye] .ti').forEach(e=>e.textContent=eye?'☀️':'🌙');
+  document.querySelectorAll('[data-tool=eye] .tl').forEach(e=>e.textContent=eye?'明亮':'护眼');
+}
+function cycleFont(){
+  const steps=[100,115,130],cur=+(localStorage.getItem('science_zoom')||100);
+  const next=steps[(steps.indexOf(cur)+1)%steps.length];
+  localStorage.setItem('science_zoom',next);applyDisplay();
+  try{sfx('click')}catch(e){}
+}
+function toggleEye(){
+  localStorage.setItem('science_eye',document.body.classList.contains('eye')?'0':'1');
+  applyDisplay();try{sfx('click')}catch(e){}
+}
+applyDisplay();
 refreshHome();
 </script>
 </body>
