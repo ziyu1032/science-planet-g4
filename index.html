@@ -465,11 +465,16 @@ function resetQuiz(){
  if(!confirm('重新打乱这一关的题目，从第一题重新开始吗？（已获得的星星会保留）'))return;
  const parts=curLevelId.split('-');startQuiz(+parts[0]-1,+parts[1]-1)
 }
-// 重新开始游戏：清空全部进度并回到封面
+// 重新开始游戏：彻底清空全部进度并回到封面
 function restartGame(){
- if(confirm('确定要重新开始游戏吗？所有星星、积分和错题记录都会清空！')){
-  S={score:0,stars:{},wrong:{}};save();refreshHome();goHome();sfx('click')
- }
+ if(!confirm('确定要重新开始游戏吗？\n\n所有星星、积分、错题和关卡进度都会清空，一切从头开始！'))return;
+ // 1) 删除本机存档，防止旧进度残留
+ try{localStorage.removeItem('sciGameSave')}catch(e){}
+ // 2) 内存存档重建为全新状态
+ S={score:0,stars:{},wrong:{},v:2};
+ // 3) 清空本次会话的所有临时状态（答案位置记忆、当前关卡、当前题目等）
+ lastAnsPos={};qs=[];qi=0;answers=[];curLevelId='';levelWrongs=[];curU=0;
+ save();refreshHome();goHome();sfx('click')
 }
 function starTotal(){let n=0;for(const k in S.stars)n+=S.stars[k];return n}
 function refreshHome(){
@@ -666,7 +671,7 @@ function openWrong(){
  box.innerHTML=ks.length?ks.map(k=>'<div style="padding:9px 0;border-bottom:1px dashed #ddd"><b>'+k+'</b> <span style="color:#f2536d">×'+S.wrong[k]+'</span></div>').join(''):'<p style="text-align:center;color:#7886b5;padding:20px">还没有错题，继续闯关吧！🎉</p>'
 }
 function recordWrong(q){const line=UNITNAMES[curU]+' · 第'+curLevelId.split('-')[1]+'关：'+q.q;levelWrongs.push(q.q);S.wrong[line]=(S.wrong[line]||0)+1;save()}
-function resetGame(){if(confirm('确定重置所有进度和星星吗？')){S={score:0,stars:{},wrong:{}};save();refreshHome();go('s-home')}}
+function resetGame(){restartGame()}
 function sfx(type){
  try{
   const AC=window.AudioContext||window.webkitAudioContext,c=new AC();
